@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐱 춤추는 고양이 🐱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: rainbow 3s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { color: #ff6b6b; }
+            25% { color: #feca57; }
+            50% { color: #48dbfb; }
+            75% { color: #ff9ff3; }
+        }
+
+        .stage {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cat-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cat {
+            font-size: 120px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: dance 0.5s ease-in-out infinite;
+        }
+
+        .cat.chasing {
+            animation: none !important;
+        }
+
+        .cat:nth-child(1) { animation-delay: 0s; }
+        .cat:nth-child(2) { animation-delay: 0.1s; }
+        .cat:nth-child(3) { animation-delay: 0.2s; }
+
+        .cat:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes dance {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .disco-ball {
+            font-size: 80px;
+            animation: spin 4s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-notes {
+            position: fixed;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 0.5;
+            }
+        }
+
+        .floor {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(90deg,
+                #ff0000, #ff7f00, #ffff00, #00ff00,
+                #0000ff, #4b0082, #9400d3, #ff0000);
+            background-size: 400% 100%;
+            animation: disco-floor 2s linear infinite;
+            position: fixed;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes disco-floor {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 400% 50%; }
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .dance-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+        }
+
+        .party-btn {
+            background: linear-gradient(45deg, #48dbfb, #ff9ff3);
+            color: white;
+        }
+
+        .mouse-btn {
+            background: linear-gradient(45deg, #a8a8a8, #636363);
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: sparkle-fade 1s ease-out forwards;
+        }
+
+        @keyframes sparkle-fade {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .message {
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* 쥐 스타일 */
+        .mouse {
+            position: fixed;
+            font-size: 60px;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.1s;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+        }
+
+        .mouse:hover {
+            transform: scale(1.2);
+        }
+
+        .mouse.scared {
+            animation: shake 0.1s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* 추격하는 고양이 스타일 */
+        .chasing-cat {
+            position: fixed;
+            font-size: 100px;
+            z-index: 99;
+            transition: all 0.05s linear;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.4));
+        }
+
+        /* 잡혔을 때 효과 */
+        .caught-effect {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            animation: explode 0.5s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* 점수판 */
+        .scoreboard {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 200;
+        }
+
+        .scoreboard span {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="scoreboard">🐱 잡은 쥐: <span id="score">0</span>마리</div>
+    <div class="disco-ball">🪩</div>
+    <h1>🎉 춤추는 고양이 파티 🎉</h1>
+
+    <div class="stage">
+        <div class="cat-container">
+            <div class="cat" onclick="meow(this)">🐱</div>
+        </div>
+        <div class="cat-container">
+            <div class="cat" onclick="meow(this)">😺</div>
+        </div>
+        <div class="cat-container">
+            <div class="cat" onclick="meow(this)">😸</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="dance-btn" onclick="toggleDance()">💃 춤 ON/OFF</button>
+        <button class="party-btn" onclick="addCat()">🐱 고양이 추가</button>
+        <button class="mouse-btn" onclick="spawnMouse()">🐭 쥐 등장!</button>
+    </div>
+
+    <p class="message">고양이를 클릭하면 야옹! 🐭 버튼으로 쥐를 소환하세요!</p>
+
+    <div class="floor"></div>
+
+    <script>
+        let isDancing = true;
+        let score = 0;
+        let mice = [];
+        let chasingCats = [];
+        const catEmojis = ['🐱', '😺', '😸', '😻', '😽', '🙀', '😿', '😹', '😾', '🐈'];
+        const sparkleEmojis = ['✨', '⭐', '🌟', '💫', '🎵', '🎶', '💖', '🎀'];
+        const mouseEmojis = ['🐭', '🐁'];
+
+        // 음악 노트 생성
+        function createMusicNote() {
+            const note = document.createElement('div');
+            note.className = 'music-notes';
+            note.textContent = ['🎵', '🎶', '🎼', '🎤'][Math.floor(Math.random() * 4)];
+            note.style.left = Math.random() * window.innerWidth + 'px';
+            note.style.top = Math.random() * window.innerHeight + 'px';
+            note.style.animationDuration = (2 + Math.random() * 3) + 's';
+            document.body.appendChild(note);
+
+            setTimeout(() => note.remove(), 3000);
+        }
+
+        // 주기적으로 음악 노트 생성
+        setInterval(createMusicNote, 500);
+
+        // 춤 토글
+        function toggleDance() {
+            isDancing = !isDancing;
+            const cats = document.querySelectorAll('.cat');
+            cats.forEach(cat => {
+                cat.style.animationPlayState = isDancing ? 'running' : 'paused';
+            });
+        }
+
+        // 고양이 추가
+        function addCat() {
+            const stage = document.querySelector('.stage');
+            const container = document.createElement('div');
+            container.className = 'cat-container';
+
+            const cat = document.createElement('div');
+            cat.className = 'cat';
+            cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+            cat.onclick = function() { meow(this); };
+            cat.style.animationDelay = Math.random() * 0.3 + 's';
+
+            container.appendChild(cat);
+            stage.appendChild(container);
+
+            // 추가 효과
+            createSparkles(stage.getBoundingClientRect().right - 100, stage.getBoundingClientRect().top + 50);
+        }
+
+        // 야옹 효과
+        function meow(element) {
+            const rect = element.getBoundingClientRect();
+            createSparkles(rect.left + rect.width/2, rect.top);
+
+            // 말풍선 효과
+            const bubble = document.createElement('div');
+            bubble.textContent = '야옹! 🎵';
+            bubble.style.cssText = `
+                position: fixed;
+                left: ${rect.left}px;
+                top: ${rect.top - 40}px;
+                background: white;
+                padding: 10px 20px;
+                border-radius: 20px;
+                font-size: 1.2rem;
+                animation: float 1s ease-out forwards;
+                z-index: 1000;
+            `;
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 1000);
+        }
+
+        // 반짝이 효과
+        function createSparkles(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                sparkle.style.left = (x + (Math.random() - 0.5) * 100) + 'px';
+                sparkle.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        // 마우스 따라다니는 반짝이
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.9) {
+                createSparkles(e.clientX, e.clientY);
+            }
+        });
+
+        // 쥐 소환
+        function spawnMouse() {
+            const mouse = document.createElement('div');
+            mouse.className = 'mouse';
+            mouse.textContent = mouseEmojis[Math.floor(Math.random() * mouseEmojis.length)];
+
+            // 랜덤 위치
+            let mouseX = Math.random() * (window.innerWidth - 100) + 50;
+            let mouseY = Math.random() * (window.innerHeight - 200) + 100;
+            mouse.style.left = mouseX + 'px';
+            mouse.style.top = mouseY + 'px';
+
+            document.body.appendChild(mouse);
+
+            // 쥐 데이터
+            const mouseData = {
+                element: mouse,
+                x: mouseX,
+                y: mouseY,
+                speedX: (Math.random() - 0.5) * 8,
+                speedY: (Math.random() - 0.5) * 8,
+                caught: false
+            };
+            mice.push(mouseData);
+
+            // 추격하는 고양이 생성
+            const chasingCat = document.createElement('div');
+            chasingCat.className = 'chasing-cat';
+            chasingCat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+
+            let catX = Math.random() * window.innerWidth;
+            let catY = Math.random() * window.innerHeight;
+            chasingCat.style.left = catX + 'px';
+            chasingCat.style.top = catY + 'px';
+
+            document.body.appendChild(chasingCat);
+
+            const catData = {
+                element: chasingCat,
+                x: catX,
+                y: catY,
+                targetMouse: mouseData,
+                speed: 3 + Math.random() * 2
+            };
+            chasingCats.push(catData);
+
+            // 쥐 클릭 시 도망
+            mouse.onclick = () => {
+                mouseData.speedX = (Math.random() - 0.5) * 15;
+                mouseData.speedY = (Math.random() - 0.5) * 15;
+                mouse.classList.add('scared');
+                setTimeout(() => mouse.classList.remove('scared'), 500);
+            };
+        }
+
+        // 게임 루프
+        function gameLoop() {
+            // 쥐 이동
+            mice.forEach((mouseData, index) => {
+                if (mouseData.caught) return;
+
+                // 벽에 부딪히면 반사
+                if (mouseData.x <= 0 || mouseData.x >= window.innerWidth - 60) {
+                    mouseData.speedX *= -1;
+                }
+                if (mouseData.y <= 0 || mouseData.y >= window.innerHeight - 160) {
+                    mouseData.speedY *= -1;
+                }
+
+                // 랜덤하게 방향 변경
+                if (Math.random() < 0.02) {
+                    mouseData.speedX += (Math.random() - 0.5) * 4;
+                    mouseData.speedY += (Math.random() - 0.5) * 4;
+                }
+
+                // 속도 제한
+                mouseData.speedX = Math.max(-10, Math.min(10, mouseData.speedX));
+                mouseData.speedY = Math.max(-10, Math.min(10, mouseData.speedY));
+
+                mouseData.x += mouseData.speedX;
+                mouseData.y += mouseData.speedY;
+
+                // 경계 안에 유지
+                mouseData.x = Math.max(0, Math.min(window.innerWidth - 60, mouseData.x));
+                mouseData.y = Math.max(0, Math.min(window.innerHeight - 160, mouseData.y));
+
+                mouseData.element.style.left = mouseData.x + 'px';
+                mouseData.element.style.top = mouseData.y + 'px';
+
+                // 쥐 방향에 따라 뒤집기
+                if (mouseData.speedX < 0) {
+                    mouseData.element.style.transform = 'scaleX(-1)';
+                } else {
+                    mouseData.element.style.transform = 'scaleX(1)';
+                }
+            });
+
+            // 고양이가 쥐 추격
+            chasingCats.forEach((catData, catIndex) => {
+                const mouseData = catData.targetMouse;
+                if (!mouseData || mouseData.caught) {
+                    // 새로운 쥐 타겟 찾기
+                    const availableMice = mice.filter(m => !m.caught);
+                    if (availableMice.length > 0) {
+                        catData.targetMouse = availableMice[Math.floor(Math.random() * availableMice.length)];
+                    }
+                    return;
+                }
+
+                // 쥐 방향으로 이동
+                const dx = mouseData.x - catData.x;
+                const dy = mouseData.y - catData.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance > 0) {
+                    catData.x += (dx / distance) * catData.speed;
+                    catData.y += (dy / distance) * catData.speed;
+
+                    catData.element.style.left = catData.x + 'px';
+                    catData.element.style.top = catData.y + 'px';
+
+                    // 고양이 방향
+                    if (dx < 0) {
+                        catData.element.style.transform = 'scaleX(-1)';
+                    } else {
+                        catData.element.style.transform = 'scaleX(1)';
+                    }
+                }
+
+                // 충돌 감지 (쥐 잡기)
+                if (distance < 50) {
+                    catchMouse(mouseData, catData);
+                }
+            });
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // 쥐 잡기
+        function catchMouse(mouseData, catData) {
+            if (mouseData.caught) return;
+            mouseData.caught = true;
+
+            // 점수 업데이트
+            score++;
+            document.getElementById('score').textContent = score;
+
+            // 잡힌 효과
+            const effect = document.createElement('div');
+            effect.className = 'caught-effect';
+            effect.textContent = '💥😸';
+            effect.style.left = mouseData.x + 'px';
+            effect.style.top = mouseData.y + 'px';
+            document.body.appendChild(effect);
+            setTimeout(() => effect.remove(), 500);
+
+            // 반짝이 효과
+            createSparkles(mouseData.x + 30, mouseData.y + 30);
+
+            // 쥐 제거
+            mouseData.element.remove();
+            mice = mice.filter(m => m !== mouseData);
+
+            // 고양이가 기뻐하는 효과
+            const bubble = document.createElement('div');
+            bubble.textContent = '냠냠! 😋';
+            bubble.style.cssText = `
+                position: fixed;
+                left: ${catData.x}px;
+                top: ${catData.y - 40}px;
+                background: white;
+                padding: 10px 20px;
+                border-radius: 20px;
+                font-size: 1.2rem;
+                animation: float 1s ease-out forwards;
+                z-index: 1000;
+            `;
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 1000);
+
+            // 고양이 제거 (새 쥐 소환 시 다시 생성)
+            setTimeout(() => {
+                catData.element.remove();
+                chasingCats = chasingCats.filter(c => c !== catData);
+            }, 1000);
+        }
+
+        // 게임 시작
+        gameLoop();
+
+        // 시작 시 쥐 하나 자동 소환
+        setTimeout(spawnMouse, 1000);
+    </script>
+</body>
+</html>
